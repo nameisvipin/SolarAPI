@@ -1,0 +1,416 @@
+﻿@{
+    ViewData["Title"] = "SolarGrid Command Center";
+    Layout = null; // This is the key change
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --bg-color: #0d1120;
+            --primary-glow: #00aaff;
+            --secondary-glow: #ffc107;
+            --text-color: #e0e0e0;
+            --glass-bg: rgba(22, 28, 53, 0.6);
+            --border-color: rgba(0, 170, 255, 0.3);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Animated Grid Background */
+        body {
+            background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveGrid 10s linear infinite;
+        }
+
+        @@keyframes moveGrid {
+            from
+
+        {
+            background-position: 0 0;
+        }
+
+        to {
+            background-position: 80px 40px;
+        }
+
+        }
+
+        .main-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            backdrop-filter: blur(2px);
+        }
+
+        /* --- Page Header --- */
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            background: rgba(13, 17, 32, 0.8);
+            border-bottom: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .header-logo {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+            .header-logo i {
+                color: var(--secondary-glow);
+                margin-right: 10px;
+            }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+            .user-info .welcome-text {
+                font-size: 0.9rem;
+            }
+
+                .user-info .welcome-text strong {
+                    color: var(--secondary-glow);
+                    font-weight: 600;
+                }
+
+        .logout-button {
+            background: transparent;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .logout-button:hover {
+                background: #ff4d4d;
+                color: white;
+                box-shadow: 0 0 15px #ff4d4d;
+            }
+
+        /* --- Main Content Area --- */
+        .panel-main {
+            display: flex;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        /* --- Vertical Navigation Tabs --- */
+        .side-nav {
+            width: 240px;
+            background: var(--glass-bg);
+            border-right: 1px solid var(--border-color);
+            padding: 20px 0;
+            flex-shrink: 0;
+        }
+
+            .side-nav a {
+                display: flex;
+                align-items: center;
+                padding: 15px 25px;
+                color: var(--text-color);
+                text-decoration: none;
+                font-weight: 400;
+                border-left: 4px solid transparent;
+                transition: all 0.3s ease;
+            }
+
+                .side-nav a i {
+                    width: 30px;
+                    font-size: 1.1rem;
+                }
+
+                .side-nav a:hover {
+                    background: rgba(0, 170, 255, 0.1);
+                }
+
+                .side-nav a.active {
+                    background: rgba(0, 170, 255, 0.2);
+                    border-left-color: var(--primary-glow);
+                    font-weight: 600;
+                    color: #fff;
+                }
+
+        /* --- API Content Area --- */
+        .content-area {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .content-panel {
+            display: none;
+        }
+
+            .content-panel.active {
+                display: block;
+                animation: fadeIn 0.5s ease;
+            }
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        .content-panel h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            color: #fff;
+        }
+
+        .form-control, .btn-submit {
+            background: var(--glass-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+            padding: 12px 15px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+            .form-control:focus {
+                outline: none;
+                border-color: var(--primary-glow);
+                box-shadow: 0 0 10px var(--primary-glow);
+            }
+
+        .btn-submit {
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .btn-submit:hover {
+                box-shadow: 0 0 20px var(--primary-glow);
+            }
+
+        /* --- Result Display --- */
+        .result-box {
+            margin-top: 25px;
+            background: rgba(10, 10, 10, 0.7);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            min-height: 250px;
+            padding: 20px;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+            .result-box.error {
+                color: #ff7675;
+            }
+
+            .result-box.success {
+                color: #55efc4;
+            }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top-color: var(--secondary-glow);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @@keyframes spin {
+            to
+
+        {
+            transform: rotate(360deg);
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- HEADER (Welcome & Logout) -->
+        <header class="panel-header">
+            <div class="header-logo"><i class="fas fa-solar-panel"></i>SolarAPI</div>
+            <div class="user-info">
+                @if (!string.IsNullOrEmpty(Context.Session.GetString("UserName")))
+                {
+                    <span class="welcome-text">Welcome, <strong>@Context.Session.GetString("UserName")</strong></span>
+                    <form asp-controller="Account" asp-action="Logout" method="get">
+                        <button type="submit" class="logout-button">Logout <i class="fas fa-sign-out-alt"></i></button>
+                    </form>
+                }
+            </div>
+        </header>
+
+        <div class="panel-main">
+            <!-- VERTICAL TABS NAVIGATION -->
+            <nav class="side-nav">
+                <a href="#" class="nav-tab active" data-tab="details"><i class="fas fa-file-invoice"></i> CA Details</a>
+                <a href="#" class="nav-tab" data-tab="coords"><i class="fas fa-map-marker-alt"></i> Coordinates</a>
+                <a href="#" class="nav-tab" data-tab="estimate"><i class="fas fa-calculator"></i> Solar Estimate</a>
+            </nav>
+
+            <!-- API CONTENT -->
+            <main class="content-area">
+                <!-- CA Details Panel -->
+                <div id="tab-details" class="content-panel active">
+                    <h3><i class="fas fa-file-invoice"></i> CA Details Lookup</h3>
+                    <form id="form-ca-details" class="row g-3 align-items-end">
+                        <div class="col-sm-8">
+                            <label for="ca-no-details" class="form-label">CA Number</label>
+                            <input type="text" class="form-control" id="ca-no-details" placeholder="e.g., 000100003291" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="submit" class="btn-submit w-100">Fetch Details</button>
+                        </div>
+                    </form>
+                    <pre id="result-ca-details" class="result-box">API results will appear here...</pre>
+                </div>
+
+                <!-- Coordinates Panel -->
+                <div id="tab-coords" class="content-panel">
+                    <h3><i class="fas fa-map-marker-alt"></i> Get Coordinates by CA</h3>
+                    <form id="form-lat-long" class="row g-3 align-items-end">
+                        <div class="col-sm-8">
+                            <label for="ca-no-coords" class="form-label">CA Number</label>
+                            <input type="text" class="form-control" id="ca-no-coords" placeholder="e.g., 100003291" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <button type="submit" class="btn-submit w-100">Fetch Coordinates</button>
+                        </div>
+                    </form>
+                    <pre id="result-lat-long" class="result-box">API results will appear here...</pre>
+                </div>
+
+                <!-- Solar Estimate Panel -->
+                <div id="tab-estimate" class="content-panel">
+                    <h3><i class="fas fa-calculator"></i> Solar Generation Estimate</h3>
+                    <form id="form-solar-estimate" class="row g-3 align-items-end">
+                        <div class="col-sm-5">
+                            <label for="ca-no-estimate" class="form-label">CA Number</label>
+                            <input type="text" class="form-control" id="ca-no-estimate" placeholder="e.g., 100000017" required>
+                        </div>
+                        <div class="col-sm-4">
+                            <label for="solar-cap" class="form-label">Plant Capacity (kW)</label>
+                            <input type="number" class="form-control" id="solar-cap" placeholder="e.g., 3" required>
+                        </div>
+                        <div class="col-sm-3">
+                            <button type="submit" class="btn-submit w-100">Calculate</button>
+                        </div>
+                    </form>
+                    <pre id="result-solar-estimate" class="result-box">API results will appear here...</pre>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+
+            // --- Tab Switching Logic ---
+            const tabs = document.querySelectorAll('.nav-tab');
+            const panels = document.querySelectorAll('.content-panel');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', e => {
+                    e.preventDefault();
+
+                    // Deactivate all
+                    tabs.forEach(t => t.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+
+                    // Activate clicked
+                    tab.classList.add('active');
+                    const targetPanelId = tab.getAttribute('data-tab');
+                    document.getElementById('tab-' + targetPanelId).classList.add('active');
+                });
+            });
+
+            // --- API Call Handler (re-used for all forms) ---
+            async function handleApiCall(formId, resultId, url, getPayload) {
+                const form = document.getElementById(formId);
+                const resultBox = document.getElementById(resultId);
+
+                form.addEventListener('submit', async function(event) {
+                    event.preventDefault();
+                    resultBox.className = 'result-box';
+                    resultBox.innerHTML = '<div class="spinner"></div>';
+
+                    try {
+                        const payload = getPayload();
+                        const response = await fetch(url, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const responseData = await response.json();
+                        const formattedJson = JSON.stringify(responseData, null, 2);
+
+                        if (!response.ok) {
+                            resultBox.classList.add('error');
+                            resultBox.textContent = formattedJson;
+                        } else {
+                            resultBox.classList.add('success');
+                            resultBox.textContent = formattedJson;
+                        }
+
+                    } catch (error) {
+                        resultBox.className = 'result-box error';
+                        resultBox.textContent = `Client-side Error: ${error.message}`;
+                    }
+                });
+            }
+
+            // Wire up each form
+            handleApiCall('form-ca-details', 'result-ca-details', '@Url.Action("GetCaDetails", "SolarApi")',
+                () => ({ caNumber: document.getElementById('ca-no-details').value }));
+
+            handleApiCall('form-lat-long', 'result-lat-long', '@Url.Action("GetLatLong", "SolarApi")',
+                () => ({ caNumber: document.getElementById('ca-no-coords').value }));
+
+            handleApiCall('form-solar-estimate', 'result-solar-estimate', '@Url.Action("GetSolarEstimate", "SolarApi")',
+                () => ({ caNumber: document.getElementById('ca-no-estimate').value, solarPlantCapacity: document.getElementById('solar-cap').value }));
+        });
+    </script>
+</body>
+</html>

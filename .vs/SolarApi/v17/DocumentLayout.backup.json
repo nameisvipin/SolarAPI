@@ -1,0 +1,135 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:views\\account\\login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\views\\solarapi\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:views\\solarapi\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\controllers\\solarapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:controllers\\solarapicontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|f:\\.net core projects\\solar api\\solarapi\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C9CE1501-DBAD-4503-97DF-8966649AF746}|SolarApi.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\SolarApi\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\SolarApi\\Index.cshtml",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\SolarApi\\Index.cshtml",
+              "RelativeToolTip": "Views\\SolarApi\\Index.cshtml",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAAAPoAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-18T18:16:42.793Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SolarApiController.cs",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Controllers\\SolarApiController.cs",
+              "RelativeDocumentMoniker": "Controllers\\SolarApiController.cs",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Controllers\\SolarApiController.cs",
+              "RelativeToolTip": "Controllers\\SolarApiController.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAEwCgAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T18:15:23.338Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-18T18:00:24.697Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-18T17:51:55.494Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.cshtml",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Account\\Login.cshtml",
+              "RelativeDocumentMoniker": "Views\\Account\\Login.cshtml",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Views\\Account\\Login.cshtml*",
+              "RelativeToolTip": "Views\\Account\\Login.cshtml*",
+              "ViewState": "AgIAABsAAAAAAAAAAAAAADAAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2025-09-18T17:51:18.941Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Program.cs",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Program.cs",
+              "RelativeDocumentMoniker": "Program.cs",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Program.cs",
+              "RelativeToolTip": "Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACQAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:47:44.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AccountController.cs",
+              "DocumentMoniker": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Controllers\\AccountController.cs",
+              "RelativeDocumentMoniker": "Controllers\\AccountController.cs",
+              "ToolTip": "F:\\.NET Core Projects\\Solar Api\\SolarApi\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Controllers\\AccountController.cs",
+              "ViewState": "AgIAAA0AAAAAAAAAAAA1wDEAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-09-18T17:46:10.802Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

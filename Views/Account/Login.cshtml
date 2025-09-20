@@ -1,0 +1,212 @@
+﻿@{
+    ViewData["Title"] = "Authentication";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - SolarGrid Command</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --bg-color: #0d1120;
+            --primary-glow: #00aaff;
+            --secondary-glow: #ffc107;
+            --text-color: #e0e0e0;
+            --glass-bg: rgba(22, 28, 53, 0.6);
+            --border-color: rgba(0, 170, 255, 0.3);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            height: 100%;
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            overflow: hidden;
+        }
+
+        /* Animated Grid Background */
+        body {
+            background-image: linear-gradient(var(--border-color) 1px, transparent 1px), linear-gradient(90deg, var(--border-color) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: moveGrid 10s linear infinite;
+        }
+
+        @@keyframes moveGrid {
+            from
+
+        {
+            background-position: 0 0;
+        }
+
+        to {
+            background-position: 80px 40px;
+        }
+
+        }
+
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+            backdrop-filter: blur(2px);
+        }
+
+        /* The Glassmorphism Panel */
+        .login-box {
+            background: var(--glass-bg);
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @@keyframes fadeIn {
+            from
+
+        {
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+            .login-header .icon {
+                font-size: 3rem;
+                color: var(--secondary-glow);
+                text-shadow: 0 0 15px var(--secondary-glow);
+            }
+
+            .login-header h2 {
+                margin-top: 15px;
+                margin-bottom: 5px;
+                font-weight: 600;
+                color: #fff;
+            }
+
+            .login-header p {
+                font-size: 0.9rem;
+                color: var(--text-color);
+            }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            color: var(--text-color);
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
+        }
+
+            .input-field:focus + i {
+                color: var(--primary-glow);
+            }
+
+        .login-button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            background: var(--primary-glow);
+            color: var(--bg-color);
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .login-button:hover {
+                box-shadow: 0 0 25px var(--primary-glow);
+                transform: translateY(-2px);
+            }
+
+        .error-message {
+            color: #ff7675;
+            background-color: rgba(255, 118, 117, 0.1);
+            border: 1px solid rgba(255, 118, 117, 0.5);
+            border-radius: 5px;
+            padding: 10px;
+            margin-top: 20px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-box">
+            <div class="login-header">
+                <i class="fas fa-solar-panel icon"></i>
+                <h2>SolarAPI</h2>
+                <p>Authentication Required</p>
+            </div>
+
+            <form asp-action="Login" method="post">
+                <div class="input-group">
+                    <input type="text" id="userId" name="userId" class="input-field" placeholder="User ID" required />
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="input-group">
+                    <input type="password" id="password" name="password" class="input-field" placeholder="Password" required />
+                    <i class="fas fa-key"></i>
+                </div>
+
+                <button type="submit" class="login-button">Access Grid</button>
+
+                @if (ViewBag.ErrorMessage != null)
+                {
+                    <div class="error-message">
+                        @ViewBag.ErrorMessage
+                    </div>
+                }
+            </form>
+        </div>
+    </div>
+</body>
+</html>

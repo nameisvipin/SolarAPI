@@ -1,0 +1,151 @@
+﻿@{
+    ViewData["Title"] = "Helios Dashboard";
+}
+
+@* Add a reference to a charting library like Chart.js in your main layout or here *@
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+    body {
+        background-color: #f4f7fc;
+    }
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+        .dashboard-header h1 {
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .dashboard-header p {
+            color: #7f8c8d;
+        }
+
+    .stat-card {
+        background-color: #fff;
+        border-radius: 10px;
+        padding: 25px;
+        margin-bottom: 20px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border-left: 5px solid #ffc107; /* Solar accent */
+    }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+
+    .card-title {
+        font-size: 1rem;
+        color: #7f8c8d;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .card-value {
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: #2c3e50;
+    }
+
+        .card-value .unit {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #7f8c8d;
+            margin-left: 5px;
+        }
+
+    .chart-container {
+        background-color: #fff;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+</style>
+
+<div class="container mt-4">
+
+    <div class="dashboard-header">
+        <h1>Helios Dashboard</h1>
+        <p>Real-time overview of your solar energy system.</p>
+    </div>
+
+    <!-- Stat Cards Row -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="card-title">REAL-TIME PRODUCTION</div>
+                <div class="card-value">1.7<span class="unit">kW</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="card-title">DAILY GENERATION</div>
+                <div class="card-value">23.5<span class="unit">kWh</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="card-title">CO2 EMISSIONS SAVED</div>
+                <div class="card-value">15.2<span class="unit">kg</span></div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="card-title">SYSTEM STATUS</div>
+                <div class="card-value" style="color: #2ecc71;">Online</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mt-4">
+        <div class="col-lg-12">
+            <div class="chart-container">
+                <h5>Energy Generation (Last 24 Hours)</h5>
+                <canvas id="energyGenerationChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        // Example Chart.js implementation
+        document.addEventListener("DOMContentLoaded", function () {
+            const ctx = document.getElementById('energyGenerationChart').getContext('2d');
+            const energyGenerationChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['00:00', '03:00', '06:00', '09:00', '12:00', '15:00', '18:00', '21:00'],
+                    datasets: [{
+                        label: 'Generation (kWh)',
+                        data: [0, 0, 0.5, 2.5, 4.8, 4.2, 1.5, 0],
+                        backgroundColor: 'rgba(255, 193, 7, 0.2)',
+                        borderColor: '#ffc107',
+                        borderWidth: 3,
+                        fill: true,
+                        tension: 0.4 // Makes the line smooth
+                    }]
+                },
+                options: {
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}
